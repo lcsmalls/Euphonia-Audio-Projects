@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Euphonia Editor</title>
+<style>
+
+  @import url('https://fonts.googleapis.com/css2?family=Geologica:wght@100..900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+  
+  h2 {
+    font-family: 'Geologica';
+  }
+   
+  #play-btn {
+    font-family: 'Geologica';
+    color: white;
+    background-color: royalblue;
+    border-radius: 20px;
+    font-size: 20px;
+    margin-top: 16px;
+  }
+  
+  body { 
+    background:#222;  
+    color:white; 
+    font-family:monospace; 
+    margin:24px; 
+  }
+  
+  #editor, #editor2, #editor3 { 
+    width:300px; 
+    min-height:50px;
+    border-radius: 20px;
+    border:1px solid #555; 
+    font-family: 'Roboto Mono';
+    background: black; 
+    color:white; 
+    font-size:15px; 
+    line-height:1.25; 
+    padding:10px;
+    white-space:pre-wrap; 
+    word-wrap:break-word; 
+    outline:none; 
+  }
+  .pitch {
+    color:#00ff00; 
+  }
+  .duration { 
+    color:#00bfff; 
+  }
+  .command { 
+    color:#ff5555; 
+  }
+  .brace, .bar, .tupletp { 
+    color:white; 
+  }
+</style>
+</head>
+<body>
+<h2>Euphonia Editor & Player</h2>
+
+<div style="display:flex; gap:24px; align-items:flex-start;">
+  <div style="flex:1;">
+    <div id="editor" contenteditable="true">
+(G Major, 120bpm, 4/4)
+
+g5 quaver f5 semiquaver e5 semiquaver d5 quaver c5 quaver b4 quaver g4 quaver b4 quaver d5 quaver | g5 crochet a5 crochet b5 quaver a5 semiquaver b5 semiquaver g5 quaver b5 quaver | a5 semiquaver d6 semiquaver a5 semiquaver d6 semiquaver a5 semiquaver d6 semiquaver a5 semiquaver d6 semiquaver b5 quaver d6 quaver rest quaver b5 quaver | a5 semiquaver d6 semiquaver a5 semiquaver d6 semiquaver a5 semiquaver d6 semiquaver a5 semiquaver d6 semiquaver b5 quaver d6 quaver rest quaver g5 quaver | semiquaverMeasure f5 e5 d5 f5 g5 f5 e5 g5 a5 g5 f5 a5 b5 a5 g5 b5 | c#6 semiquaver b5 semiquaver a5 semiquaver c#6 semiquaver d6 quaver g5 quaver f5 crochet e5 demisemiquaver f5 demisemiquaver e5 demisemiquaver f5 demisemiquaver e5 demisemiquaver d5 demisemiquaver c#5 demisemiquaver e5 demisemiquaver | d5 crochet rest semiquaver d4 semiquaver e4 semiquaver f4 semiquaver g4 semiquaver a4 semiquaver b4 semiquaver c5 semiquaver d5 quaver fn4 quaver | triplet semiquavers - fn4 g4 fn4 - e4 quaver rest semiquaver e4 semiquaver f#4 semiquaver g#4 semiquaver a4 semiquaver b4 semiquaver c#5 semiquaver d5 semiquaver e5 quaver gn4 quaver | triplet semiquavers - g4 a4 g4 - f4 quaver rest semiquaver f4 semiquaver g4 semiquaver a4 semiquaver b4 semiquaver c5 semiquaver d5 semiquaver e5 semiquaver f5 quaver a4 quaver | triplet semiquavers - a4 b4 a4 - g4 quaver rest semiquaver g4 semiquaver a4 semiquaver b4 semiquaver c5 semiquaver d5 semiquaver e5 semiquaver f5 semiquaver g5 quaver b4 quaver | triplet semiquavers - b4 c5 b4 - a4 quaver rest semiquaver a4 semiquaver b4 semiquaver c5 semiquaver d5 semiquaver e5 semiquaver f5 semiquaver g5 semiquaver a5 quaver c5 quaver | semiquaverMeasure b4 g5 f5 g5 d5 g5 f5 g5 e5 g5 f5 g5 e5 g5 f5 g5 | semiquaverMeasure d5 g5 f5 g5 d5 g5 f5 g5 e5 g5 f5 g5 e5 g5 f5 g5 | semiquaverMeasure d5 g5 f5 g5 d5 g5 f5 g5 c5 g5 f5 g5 c5 g5 f5 g5 | semiquaverMeasure b4 g5 f5 g5 b4 g5 f5 g5 a4 g5 f5 g5 a4 f5 e5 f5 | g5 quaver f5 semiquaver e5 semiquaver d5 quaver c5 quaver b4 quaver g4 quaver b4 quaver d5 quaver | g5 crochet a5 crochet b5 quaver a5 semiquaver b5 semiquaver g5 quaver b5 quaver | a5 semiquaver d6 semiquaver a5 semiquaver d6 semiquaver a5 semiquaver d6 semiquaver a5 semiquaver d6 semiquaver b5 quaver d6 quaver rest quaver b5 quaver | a5 semiquaver d6 semiquaver a5 semiquaver d6 semiquaver a5 semiquaver d6 semiquaver a5 semiquaver d6 semiquaver b5 quaver d6 quaver rest quaver b5 quaver | semiquaverMeasure a5 g5 a5 b5 g5 f5 g5 a5 f5 a5 f5 a5 f5 a5 f5 a5 | semiquaverMeasure e5 a5 e5 a5 e5 a5 e5 a5 f5 a5 f5 a5 f5 a5 f5 a5 | semiquaverMeasure e5 a5 e5 a5 e5 a5 e5 a5 f5 a5 g5 a5 f5 e5 d5 c5 | semiquaverMeasure b4 b5 a5 b5 g5 f5 e5 d5 c#5 e5 d5 e5 c#5 d5 b4 c#5 | semiquaverMeasure a4 c#5 b4 c#5 a4 c#5 b4 c#5 a4 d5 c#5 d5 a4 d5 c#5 d5 | semiquaverMeasure b4 d5 c#5 d5 b4 d5 c#5 d5 b4 e5 d5 e5 b4 e5 d5 e5 | semiquaverMeasure c#5 e5 d5 e5 c#5 e5 d5 e5 c#5 f5 e5 f5 c#5 f5 e5 f5 | semiquaverMeasure d5 f5 e5 f5 d5 f5 e5 f5 d5 g5 f5 g5 d5 g5 f5 g5 | semiquaverMeasure c#5 a4 b4 c#5 d5 e5 f5 g5 a5 d5 e5 f5 g5 a5 b5 c#6 | d6 crochet rest semiquaver d5 semiquaver c#5 semiquaver d5 semiquaver f4 semiquaver d5 semiquaver c5 semiquaver d5 semiquaver e4 semiquaver c5 semiquaver b4 semiquaver c5 semiquaver | d5 quaver c#5 semiquaver b4 semiquaver a4 quaver g4 quaver f4 quaver d4 quaver f4 quaver a4 quaver | d5 crochet e5 crochet f5 quaver e5 semiquaver f5 semiquaver d5 quaver f5 quaver | e5 semiquaver a5 semiquaver e5 semiquaver a5 semiquaver e5 semiquaver a5 semiquaver e5 semiquaver a5 semiquaver f5 quaver a5 quaver rest quaver f5 quaver | e5 semiquaver a5 semiquaver e5 semiquaver a5 semiquaver e5 semiquaver a5 semiquaver e5 semiquaver a5 semiquaver f5 quaver a5 quaver rest quaver f5 quaver | semiquaverMeasure g5 f5 g5 e5 g5 f5 g5 e5 g#5 f5 g5 e5 g5 f5 g5 e5 | semiquaverMeasure a5 g#5 a5 e5 a5 g5 a5 e5 a#5 g5 a5 f5 a5 g5 a5 f5 | b5 quaver b4 quaver d5 quaver f5 quaver b5 quaver a5 semiquaver g5 semiquaver f5 quaver e5 quaver | d5 crochet c#5 crochet b4 semiquaver b5 semiquaver a5 semiquaver b5 semiquaver f5 semiquaver b5 semiquaver a5 semiquaver b5 semiquaver | semiquaverMeasure g5 b5 a5 b5 g5 b5 a5 b5 e5 a5 g5 a5 e5 a5 g5 a5 | semiquaverMeasure f5 a5 g5 a5 f5 a5 g5 a5 d5 g5 f5 g5 d5 g5 f5 g5 | semiquaverMeasure e5 g5 f5 g5 e5 g5 f5 g5 c#5 f5 e5 f5 c5 f5 e5 f5 | semiquaverMeasure d5 b4 d5 f5 b5 b4 d5 f5 b5 b4 d5 f5 b5 b4 d5 f5 | semiquaverMeasure b5 b4 a4 b4 d4 b4 a4 b4 e4 b4 a4 b4 e4 b4 a4 b4 | semiquaverMeasure f4 b4 a4 b4 f4 b4 a4 b4 g4 b4 a4 b4 g4 b4 a4 b4 | semiquaverMeasure d4 b4 a4 b4 d4 b4 a4 b4 e4 b4 a4 b4 e4 b4 a4 b4 | f4 semiquaver b4 semiquaver a4 semiquaver b4 semiquaver f4 quaver a#4 quaver b4 quaver an4 semiquaver g4 semiquaver f4 quaver e4 quaver | d4 quaver b3 quaver d4 quaver f4 quaver b4 crochet c#5 crochet | d5 quaver c#5 semiquaver d5 semiquaver b4 crochet d5 quaver c#5 semiquaver b4 semiquaver a4 quaver g4 quaver | f4 quaver d4 quaver f4 quaver a4 quaver d5 crochet e5 crochet | f5 quaver e5 semiquaver f5 semiquaver d5 crochet g5 quaver f5 semiquaver e5 semiquaver d5 quaver c5 quaver | b4 quaver g4 quaver b4 quaver d5 quaver g5 crochet a5 crochet | b5 quaver a5 semiquaver b5 semiquaver g5 quaver d5 quaver e5 semiquaver g5 semiquaver f5 semiquaver g5 semiquaver e5 semiquaver g5 semiquaver f5 semiquaver g5 semiquaver | semiquaverMeasure d5 g5 f5 g5 d5 g5 f5 g5 e5 g5 f5 g5 e5 g5 f5 g5 | semiquaverMeasure d5 g5 f5 g5 d5 g5 f5 g5 c5 g5 f5 g5 c5 g5 f5 g5 | semiquaverMeasure b4 g5 f5 g5 b4 g5 f5 g5 a4 g5 f5 g5 a4 f5 e5 f5 | g5 crochet rest semiquaver d4 semiquaver e4 semiquaver f4 semiquaver g4 semiquaver a4 semiquaver b4 semiquaver c5 semiquaver d5 quaver fn4 quaver | triplet semiquavers - fn4 g4 fn4 - e4 quaver rest semiquaver e4 semiquaver f#4 semiquaver g#4 semiquaver a4 semiquaver b4 semiquaver c#5 semiquaver d5 semiquaver e5 quaver gn4 quaver | triplet semiquavers - g4 a4 g4 - f4 quaver rest semiquaver f4 semiquaver g4 semiquaver a4 semiquaver b4 semiquaver c5 semiquaver d5 semiquaver e5 semiquaver f5 quaver a4 quaver | triplet semiquavers - a4 b4 a4 - g4 quaver rest semiquaver g4 semiquaver a4 semiquaver b4 semiquaver c5 semiquaver d5 semiquaver e5 semiquaver f5 semiquaver g5 quaver b4 quaver | triplet semiquavers - b4 c5 b4 - a4 quaver rest semiquaver a4 semiquaver b4 semiquaver c5 semiquaver d5 semiquaver e5 semiquaver f5 semiquaver g5 semiquaver a5 quaver c5 quaver | b4 quaver g5 quaver a4 quaver f5 quaver g5 quaver f5 semiquaver e5 semiquaver d5 quaver c5 quaver | b4 quaver g4 quaver b4 quaver d5 quaver g5 crochet a5 crochet | b5 quaver a5 semiquaver b5 semiquaver g5 crochet g5 quaver f5 semiquaver e5 semiquaver d5 quaver c5 quaver | b4 quaver d5 quaver g5 quaver b4 quaver a4 quaver g5 quaver d5 quaver f5 quaver | g5 minim
+
+    </div>
+    <label for="editor">Melody</label>
+  </div>
+  <div style="flex:1;">
+    <div id="editor2" contenteditable="true">
+(G Major, 120bpm, 4/4)
+
+g5 quaver f5 semiquaver e5 semiquaver d5 quaver c5 quaver b4 quaver g4 quaver b4 quaver d5 quaver | g5 crochet f5 crochet g5 quaver a5 semiquaver b5 semiquaver g5 quaver g5 quaver | f5 semiquaver a5 semiquaver f5 semiquaver a5 semiquaver f5 semiquaver a5 semiquaver f5 semiquaver a5 semiquaver g5 quaver b5 quaver rest quaver g5 quaver | f5 semiquaver a5 semiquaver f5 semiquaver a5 semiquaver f5 semiquaver a5 semiquaver f5 semiquaver a5 semiquaver g5 quaver b5 quaver rest quaver d5 quaver | a4 quaver d5 quaver b4 crochet d5 crochet d5 crochet | e5 crochet f5 quaver e5 quaver d5 crochet a4 crochet | f4 crochet rest semiquaver d4 semiquaver e4 semiquaver f4 semiquaver g4 semiquaver a4 semiquaver b4 semiquaver c5 semiquaver d5 quaver fn4 quaver | triplet semiquavers - fn4 g4 fn4 - e4 quaver rest semiquaver e4 semiquaver f#4 semiquaver g#4 semiquaver a4 semiquaver b4 semiquaver c#5 semiquaver d5 semiquaver e5 quaver gn4 quaver | triplet semiquavers - g4 a4 g4 - f4 quaver rest semiquaver f4 semiquaver g4 semiquaver a4 semiquaver b4 semiquaver c5 semiquaver d5 semiquaver e5 semiquaver f5 quaver a4 quaver | triplet semiquavers - a4 b4 a4 - g4 quaver rest semiquaver g4 semiquaver a4 semiquaver b4 semiquaver c5 semiquaver d5 semiquaver e5 semiquaver f5 semiquaver g5 quaver b4 quaver | triplet semiquavers - b4 c5 b4 - a4 quaver rest semiquaver a4 semiquaver b4 semiquaver c5 semiquaver d5 semiquaver e5 semiquaver f5 semiquaver g5 semiquaver a5 quaver c5 quaver | quaverMeasure b4 d5 g5 d5 rest e5 g5 e5 | quaverMeasure rest d5 g5 d5 rest e5 g5 e5 | quaverMeasure rest d5 g5 d5 rest c5 g5 c5 | quaverMeasure rest b4 g5 b4 rest a4 f5 a4 | g5 quaver f5 semiquaver e5 semiquaver d5 quaver c5 quaver b4 quaver g4 quaver b4 quaver d5 quaver | g5 crochet f5 crochet g5 quaver a5 semiquaver b5 semiquaver g5 quaver g5 quaver | f5 semiquaver a5 semiquaver f5 semiquaver a5 semiquaver f5 semiquaver a5 semiquaver f5 semiquaver a5 semiquaver g5 quaver b5 quaver rest quaver g5 quaver | f5 semiquaver a5 semiquaver f5 semiquaver a5 semiquaver f5 semiquaver a5 semiquaver f5 semiquaver a5 semiquaver g5 quaver b5 quaver rest quaver g5 quaver | e5 quaver e5 quaver e5 quaver e5 quaver d5 semiquaver f5 semiquaver d5 semiquaver f5 semiquaver d5 semiquaver f5 semiquaver d5 semiquaver f5 semiquaver | semiquaverMeasure c#5 e5 c5 e5 c5 e5 c5 e5 d5 f5 d5 f5 d5 f5 d5 f5 | c#5 semiquaver e5 semiquaver c5 semiquaver e5 semiquaver c5 semiquaver e5 semiquaver c5 semiquaver e5 semiquaver d5 quaver a4 quaver d4 quaver f4 quaver | quaverMeasure g4 d4 b3 g4 e4 e4 e4 e4 | quaverMeasure rest a4 c#5 a4 rest a4 d5 a4 | quaverMeasure rest b4 d5 b4 rest b4 e5 b4 | quaverMeasure rest c#5 e5 c5 rest c5 f5 c5 | quaverMeasure rest d5 f5 d5 rest d5 g5 d5 | quaverMeasure e5 e5 b4 b4 a4 a4 g4 g4 | f4 crochet rest crochet f4 quaver a4 quaver e4 quaver g4 quaver | d5 quaver c#5 semiquaver b4 semiquaver a4 quaver g4 quaver f4 quaver d4 quaver f4 quaver a4 quaver | d5 crochet e5 crochet f5 quaver e5 semiquaver f5 semiquaver d5 quaver d5 quaver | c#5 semiquaver e5 semiquaver c5 semiquaver e5 semiquaver c5 semiquaver e5 semiquaver c5 semiquaver e5 semiquaver d5 quaver f5 quaver rest quaver d5 quaver | c#5 semiquaver e5 semiquaver c5 semiquaver e5 semiquaver c5 semiquaver e5 semiquaver c5 semiquaver e5 semiquaver d5 quaver f5 quaver rest quaver f5 quaver | semiquaverMeasure g5 f5 g5 e5 g5 f5 g5 e5 g#5 f5 g5 e5 g5 f5 g5 e5 | semiquaverMeasure a5 g#5 a5 e5 a5 g5 a5 e5 a#5 g5 a5 f5 a5 g5 a5 f5 | b5 quaver b4 quaver d5 quaver f5 quaver b5 quaver a5 semiquaver g5 semiquaver f5 quaver e5 quaver | d5 crochet a#5 crochet b4 quaver f4 quaver b4 quaver f4 quaver | quaverMeasure rest g4 b4 g4 rest e4 a4 e4 | quaverMeasure rest f4 a4 f4 rest d4 g4 d4 | quaverMeasure rest e4 g4 e4 rest c#4 f4 c4 | quaverMeasure d4 f4 d4 b3 rest f4 d4 b3 | quaverMeasure rest d4 f4 d4 rest e4 g4 e4 | quaverMeasure rest f4 b4 f4 rest g4 b4 g4 | quaverMeasure rest d4 g4 d4 rest e4 g4 e4 |rest f4 quaver a#4 quaver f4 quaver b4 quaver an4 semiquaver g4 semiquaver f4 quaver e4 quaver | d4 quaver b3 quaver d4 quaver f4 quaver d4 crochet e4 crochet | f4 crochet g4 crochet d5 quaver c#5 semiquaver b4 semiquaver a4 quaver g4 quaver | f4 quaver d4 quaver f4 quaver a4 quaver f4 crochet g4 crochet | a4 crochet d5 crochet g5 quaver f5 semiquaver e5 semiquaver d5 quaver c5 quaver | b4 quaver g4 quaver b4 quaver d5 quaver b4 crochet c5 crochet | d5 crochet b4 quaver b4 quaver rest quaver e4 quaver g4 quaver e4 quaver | quaverMeasure rest d4 g4 d4 rest e4 g4 e4 | quaverMeasure rest d4 g4 d4 rest c4 g4 c4 | quaverMeasure rest b3 g4 b3 rest a3 f4 a4| g4 crochet rest semiquaver d4 semiquaver e4 semiquaver f4 semiquaver g4 semiquaver a4 semiquaver b4 semiquaver c5 semiquaver d5 quaver fn4 quaver | triplet semiquavers - fn4 g4 fn4 - e4 quaver rest semiquaver e4 semiquaver f#4 semiquaver g#4 semiquaver a4 semiquaver b4 semiquaver c#5 semiquaver d5 semiquaver e5 quaver gn4 quaver | triplet semiquavers - g4 a4 g4 - f4 quaver rest semiquaver f4 semiquaver g4 semiquaver a4 semiquaver b4 semiquaver c5 semiquaver d5 semiquaver e5 semiquaver f5 quaver a4 quaver | triplet semiquavers - a4 b4 a4 - g4 quaver rest semiquaver g4 semiquaver a4 semiquaver b4 semiquaver c5 semiquaver d5 semiquaver e5 semiquaver f5 semiquaver g5 quaver b4 quaver | triplet semiquavers - b4 c5 b4 - a4 quaver rest semiquaver a4 semiquaver b4 semiquaver c5 semiquaver d5 semiquaver e5 semiquaver f5 semiquaver g5 semiquaver a5 quaver c5 quaver | b4 quaver g4 quaver a4 quaver d5 quaver g5 quaver f5 semiquaver e5 semiquaver d5 quaver c5 quaver | b4 quaver g4 quaver b5 quaver d5 quaver g5 crochet f5 crochet | g5 quaver d5 quaver b4 crochet g5 quaver f5 semiquaver e5 semiquaver d5 quaver c5 quaver | b4 quaver d5 quaver g5 quaver b4 quaver c5 crochet c5 crochet | b4 minim
+
+
+    </div>
+    <label for="editor2">Harmony</label>
+  </div>
+</div>
+
+<div style="flex:1; margin-top:16px;">
+  <div id="editor3" contenteditable="true">
+(G Major, 120bpm, 4/4)
+
+rest measure | g3 crochet d3 crochet g3 crochet rest quaver g3 quaver | quaverMeasure d3 d3 d3 d3 g3 g3 g3 d2 | quaverMeasure d3 d3 d3 d3 g3 g3 g3 g2 | crochetMeasure d3 e3 f3 g3 | g3 crochet f3 quaver g3 quaver a3 crochet a2 crochet | quaverMeasure d3 d3 c3 c3 b2 b2 b2 b2 | quaverMeasure c3 c3 c3 c3 c#3 c3 c3 c3 | quaverMeasure d3 d3 d3 d3 d3 d3 d3 d3 | quaverMeasure e3 e3 e3 e3 e3 e3 e3 e3 | quaverMeasure f3 f3 f3 f3 f3 f3 f3 f3 | crochetMeasure g3 rest rest rest | rest measure | rest measure | rest measure | crochetMeasure g3 rest g3 rest | crochetMeasure g3 d3 b2 g2 | d2 crochet d2 crochet g2 quaver g2 quaver | d2 crochet d2 crochet g2 quaver g2 quaver | quaverMeasure rest rest rest rest d4 d4 d4 d3 | quaverMeasure a3 a3 a3 a2 d3 d3 d3 d2 | a2 quaver a2 quaver a2 quaver a2 quaver d3 crochet rest crochet | rest measure | rest measure | rest measure | rest measure | rest measure | rest measure | rest measure | crochetMeasure d2 rest d2 rest | d3 crochet a2 crochet d2 crochet rest quaver d3 quaver | quaverMeasure a3 a3 a3 a2 d3 d3 d3 d2 | quaverMeasure a3 a3 a3 a2 d3 d3 d3 d3 | quaverMeasure e3 e3 e3 e3 d3 d3 d3 d3 | quaverMeasure c#3 c3 c3 c3 f2 f2 e2 e2 | d2 crochet rest crochet b2 quaver c#3 quaver d3 quaver e3 quaver | crochetMeasure f3 f2 b2 rest | rest measure | rest measure | rest measure | rest measure | rest measure | rest measure | rest measure | crochetMeasure rest rest b2 rest | crochetMeasure b2 rest b2 f2 | b2 quaver a2 quaver g2 crochet f2 crochet rest crochet | crochetMeasure d2 rest d2 a2 | d3 crochet d3 quaver c3 quaver b2 crochet rest crochet | crochetMeasure g2 rest g2 d2 | crochetMeasure g2 g2 rest rest | rest measure | rest measure | rest measure | quaverMeasure g2 g2 g2 g2 b2 b2 b2 b2 | quaverMeasure c3 c3 c3 c3 c#3 c3 c3 c3 | quaverMeasure d3 d3 d3 d3 d3 d3 d3 d3 | quaverMeasure e3 e3 e3 e3 e3 e3 e3 e3 | quaverMeasure f3 f3 f3 f3 f3 f3 f3 f3 | g3 quaver b2 semiquaver c3 semiquaver d3 quaver d2 quaver g2 crochet rest crochet | crochetMeasure g2 rest g2 d2 | crochetMeasure g2 rest g2 rest | g2 crochet rest quaver b2 quaver c3 crochet d3 crochet | g3 minim
+
+
+  </div>
+  <label for="editor3">Bass</label>
+</div>
+
+<button id="play-btn" onclick="playNotation()">Play</button>
+<button id="pause-btn" onclick="pausePlayback()">Pause</button>
+<button id="stop-btn" onclick="stopPlayback()">Stop</button>
+
+<script>
+/* --- Setup --- */
+const AudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+const baseFreqs = { c:261.63, d:293.66, e:329.63, f:349.23, g:392, a:440, b:493.88 };
+const keySignatures = {
+  'C Major': [], 'C minor': ['B`', 'E`', 'A`'],
+  'C# Major': ['F#', 'C#', 'G#', 'D#', 'A#', 'E#', 'B#'], 'C# minor': ['F#', 'C#', 'G#'],
+  'D` Major': ['B`', 'E`', 'A`', 'D`', 'G`'], 'D` minor': ['E`', 'A`', 'D`', 'G`'],
+  'D Major': ['F#', 'C#'], 'D minor': ['B`'],
+  'D# Major': ['F#', 'C#', 'G#', 'D#', 'A#', 'E#'], 'D# minor': ['F#', 'C#', 'G#', 'D#'],
+  'E Major': ['F#', 'C#', 'G#', 'D#'], 'E minor': ['F#'],
+  'F Major': ['B`'], 'F minor': ['B`', 'E`', 'A`', 'D`'],
+  'F# Major': ['F#', 'C#', 'G#', 'D#', 'A#', 'E#'], 'F# minor': ['F#', 'C#', 'G#'],
+  'G Major': ['F#'], 'G minor': ['B`', 'E`', 'A`'],
+  'G# Major': ['F#', 'C#', 'G#', 'D#', 'A#', 'E#', 'B#'], 'G# minor': ['F#', 'C#', 'G#', 'D#'],
+  'A Major': ['F#', 'C#', 'G#'], 'A minor': [],
+  'A# Major': ['F#', 'C#', 'G#', 'D#', 'A#', 'E#'], 'A# minor': ['F#', 'C#', 'G#', 'D#'],
+  'B Major': ['F#', 'C#', 'G#', 'D#', 'A#'], 'B minor': ['F#', 'C#'],
+  'B` Major': ['B`', 'E`', 'A`', 'D`', 'G`'], 'B` minor': ['B`', 'E`', 'A`', 'D`', 'G`'],
+  'E` Major': ['B`', 'E`', 'A`', 'D`'], 'E` minor': ['B`', 'E`', 'A`'],
+  'A` Major': ['B`', 'E`', 'A`'], 'A` minor': ['B`', 'E`'],
+  'D`` Major': ['B`', 'E`', 'A`', 'D`'], 'D`` minor': ['B`', 'E`', 'A`'],
+  'G`` Major': ['B`', 'E`', 'A`'], 'G`` minor': ['B`', 'E`'],
+  'C`` Major': ['B`'], 'C`` minor': ['B`', 'E`', 'A`', 'D`', 'G`', 'C`']
+};
+
+/* Duration dictionary */
+const DURATIONS = new Set(['crochet','quaver','semiquaver','semiquavers','demisemiquaver','minim','simibreve']);
+function durToSec(d,bpm){
+  if(!d) return 0.25;
+  switch(d.toLowerCase()){
+    case 'crochet': return 60/bpm;
+    case 'quaver': return 30/bpm;
+    case 'semiquaver': case 'semiquavers': return 15/bpm;
+    case 'demisemiquaver': return 7.5/bpm;
+    case 'minim': return 120/bpm;
+    case 'simibreve': return 240/bpm;
+    default: return 0.25;
+  }
+}
+
+/* Syntax highlighting */
+function highlightEuphonia(text){
+  const commands = ['tremolo','rest','measure','triplet','quintuplet','septuplet',
+                    'semiquaverMeasure','quaverMeasure','minimMeasure','crochetMeasure','demisemiquaverMeasure'];
+  const durations = Array.from(DURATIONS);
+  text = text.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  text = text
+    .replace(new RegExp(`\\b(${commands.join('|')})\\b`,'gi'), `<span class="command">$1</span>`)
+    .replace(new RegExp(`\\b(${durations.join('|')})\\b`,'gi'), `<span class="duration">$1</span>`)
+    .replace(/\b[a-g][#`n]?\d\b/gi, `<span class="pitch">$&</span>`)
+    .replace(/\|/g, `<span class="bar">|</span>`)
+    .replace(/-/g, `<span class="tupletp">-</span>`);
+  return text;
+}
+
+const editor = document.getElementById('editor');
+const editor2 = document.getElementById('editor2');
+const editor3 = document.getElementById('editor3');
+
+function setupHighlighting(ed) {
+  ed.addEventListener('input', () => {
+    const pos = getCaretCharacterOffsetWithin(ed);
+    const raw = ed.innerText;
+    ed.innerHTML = highlightEuphonia(raw);
+    setCaretPosition(ed, pos);
+  });
+  ed.innerHTML = highlightEuphonia(ed.innerText);
+}
+setupHighlighting(editor);
+setupHighlighting(editor2);
+setupHighlighting(editor3);
+
+/* caret helpers */
+function getCaretCharacterOffsetWithin(element){
+  let caretOffset = 0;
+  const sel = window.getSelection();
+  if (sel.rangeCount) {
+    const range = sel.getRangeAt(0);
+    const preRange = range.cloneRange();
+    preRange.selectNodeContents(element);
+    preRange.setEnd(range.endContainer, range.endOffset);
+    caretOffset = preRange.toString().length;
+  }
+  return caretOffset;
+}
+function setCaretPosition(element, offset){
+  const range = document.createRange();
+  const sel = window.getSelection();
+  let currentOffset = 0;
+  function setOffset(node){
+    if(node.nodeType === 3){
+      const next = currentOffset + node.length;
+      if(offset >= currentOffset && offset <= next){
+        range.setStart(node, offset - currentOffset);
+        range.collapse(true);
+        sel.removeAllRanges();
+        sel.addRange(range);
+        throw 'done';
+      }
+      currentOffset = next;
+    } else {
+      for (let n of node.childNodes) setOffset(n);
+    }
+  }
+  try { setOffset(element); } catch(e) {}
+}
+
+/* Pitch/frequency */
+function noteFreq(note, keyAcc, accState){
+  const m = note.match(/^([a-g])([#`n]?)(\d)$/i);
+  if(!m) return 440;
+  let [, letter, acc, oct] = m;
+  letter = letter.toLowerCase();
+  oct = parseInt(oct,10);
+  if(acc) accState[letter] = acc;
+  else if(accState[letter]) acc = accState[letter];
+  if(!acc){
+    const keyMap = {};
+    (keyAcc||[]).forEach(k => {
+      const l = k[0].toLowerCase();
+      if(k.endsWith('#')) keyMap[l] = '#';
+      else if(k.endsWith('`')) keyMap[l] = '`';
+      else keyMap[l] = '';
+    });
+    acc = keyMap[letter] || '';
+  }
+  let f = baseFreqs[letter];
+  if(acc === '`') f *= Math.pow(2, -1/12);
+  else if(acc === '#') f *= Math.pow(2, 1/12);
+  return f * Math.pow(2, oct - 4);
+}
+
+/* oscillator */
+function playOsc(freq, dur, waveType = 'triangle', gainOverride = null){
+  return new Promise(resolve=>{
+    if(playbackState.stopRequested || playbackState.isPaused) return resolve();
+    const o = AudioCtx.createOscillator();
+    const g = AudioCtx.createGain();
+    o.type = waveType;
+    o.frequency.value = freq;
+    g.gain.value = gainOverride !== null ? gainOverride : 0.08;
+    o.connect(g); g.connect(AudioCtx.destination);
+    o.start();
+    o.stop(AudioCtx.currentTime + dur);
+    playbackState.currentOscillators.push(o);
+    setTimeout(()=>{
+      playbackState.currentOscillators = playbackState.currentOscillators.filter(x=>x!==o);
+      resolve();
+    }, dur*1000);
+  });
+}
+
+function isNoteToken(tok){ return /^[a-g][#`n]?\d$/i.test(tok); }
+function isDurationToken(tok){ return tok && DURATIONS.has(tok.toLowerCase()); }
+
+/* --- Main player --- */
+async function playNotation(){
+  playbackState.stopRequested = false;
+  playbackState.isPaused = false;
+  playbackState.isPlaying = true;
+  playbackState.currentOscillators = [];
+
+  function parseEditorContent(ed){
+    const rawLines = ed.innerText.split('\n').map(l => l.trim()).filter(Boolean);
+    if(rawLines.length===0) return null;
+    let key='C Major', bpm=120;
+    const headerMatch = rawLines[0].match(/\(?\s*([^,]+)\s*,\s*([0-9]+)bpm/i);
+    if(headerMatch){ key=headerMatch[1].trim(); bpm=parseInt(headerMatch[2],10)||120; }
+    const keyAcc = keySignatures[key] || [];
+    const contentLines = headerMatch ? rawLines.slice(1) : rawLines;
+    return { bpm, keyAcc, contentLines };
+  }
+
+  const melody = parseEditorContent(editor);
+  const harmony = parseEditorContent(editor2);
+  const bass = parseEditorContent(editor3);
+
+  if(!melody && !harmony && !bass) return;
+
+  function splitMeasures(lines){
+    return lines.flatMap(line => line.split('|').map(m=>m.trim()).filter(Boolean));
+  }
+
+  const melodyMeasures = melody ? splitMeasures(melody.contentLines) : [];
+  const harmonyMeasures = harmony ? splitMeasures(harmony.contentLines) : [];
+  const bassMeasures = bass ? splitMeasures(bass.contentLines) : [];
+  const maxMeasures = Math.max(melodyMeasures.length, harmonyMeasures.length, bassMeasures.length);
+
+  async function playMeasure(tokens, bpm, keyAcc, waveType, gainOverride){
+    if(!tokens || tokens.length===0) return 0;
+    let totalDur=0, i=0, measureDurOverride=null, accState={}, startTime=AudioCtx.currentTime;
+    while(i<tokens.length){
+      if(playbackState.stopRequested) break;
+      while(playbackState.isPaused) await new Promise(r=>setTimeout(r,100));
+      const t=tokens[i]; if(!t){i++; continue;}
+      if(['semiquaverMeasure','quaverMeasure','minimMeasure','crochetMeasure','demisemiquaverMeasure'].includes(t)){ measureDurOverride=t.replace('Measure','').toLowerCase(); i++; continue; }
+      if(t.toLowerCase()==='rest'){
+        const next=tokens[i+1];
+        let durTok=isDurationToken(next)?next.toLowerCase():(measureDurOverride||'quaver');
+        if(['quaver','semiquaver','minim','crochet','demisemiquaver'].includes(measureDurOverride)) durTok=measureDurOverride;
+        let baseDur=durToSec(durTok,bpm);
+        totalDur+=baseDur; await new Promise(r=>setTimeout(r,baseDur*1000));
+        i+=isDurationToken(next)?2:1; continue;
+      }
+      if(['triplet','quintuplet','septuplet'].includes(t.toLowerCase())){
+        const tupletType=t.toLowerCase(), baseDur=tokens[i+1]; i+=2;
+        if(tokens[i]==='-'){ i++; const group=[]; while(i<tokens.length&&tokens[i]!=='-'){group.push(tokens[i]); i++;} i++;
+          let scaledDur = tupletType==='triplet'? durToSec(baseDur,bpm)*(2/3) : tupletType==='quintuplet'? durToSec(baseDur,bpm)*(4/5) : durToSec(baseDur,bpm)*(6/7);
+          for(const tok of group){
+            if(isNoteToken(tok)){
+              let staccato=1; if(['quaver','crochet'].includes(baseDur.toLowerCase())) staccato=0.5;
+              await playOsc(noteFreq(tok,keyAcc,accState),scaledDur*staccato,waveType,gainOverride);
+              if(staccato<1) await new Promise(r=>setTimeout(r,scaledDur*(1-staccato)*1000));
+              totalDur+=scaledDur;
+            } else if(tok.toLowerCase()==='rest'){ await new Promise(r=>setTimeout(r,scaledDur*1000)); totalDur+=scaledDur; }
+          }
+          continue;
+        }
+      }
+      if(isNoteToken(t)){
+        const next=tokens[i+1]; let durTok=isDurationToken(next)?next.toLowerCase():(measureDurOverride||'quaver'); if(isDurationToken(next)) i+=2; else i+=1;
+        if(['quaver','semiquaver','minim','crochet','demisemiquaver'].includes(measureDurOverride)) durTok=measureDurOverride;
+        let baseDur=durToSec(durTok,bpm), playDur=baseDur, pauseDur=0;
+        if(['quaver','crochet'].includes(durTok)) { playDur=baseDur*0.5; pauseDur=baseDur*0.5; }
+        await playOsc(noteFreq(t,keyAcc,accState),playDur,waveType,gainOverride);
+        if(pauseDur>0) await new Promise(r=>setTimeout(r,pauseDur*1000));
+        totalDur+=baseDur;
+        continue;
+      }
+      i++;
+    }
+    return Math.max(totalDur,AudioCtx.currentTime-startTime);
+  }
+
+  for(let m=0; m<maxMeasures; m++){
+    const melodyTokens = melodyMeasures[m]?melodyMeasures[m].split(/\s+/).filter(Boolean):[];
+    const harmonyTokens = harmonyMeasures[m]?harmonyMeasures[m].split(/\s+/).filter(Boolean):[];
+    const bassTokens = bassMeasures[m]?bassMeasures[m].split(/\s+/).filter(Boolean):[];
+    console.log('Playing measure',m+1,'of',maxMeasures);
+    await Promise.all([
+      playMeasure(melodyTokens, melody.bpm, melody.keyAcc, 'triangle', 0.18),
+      playMeasure(harmonyTokens, harmony.bpm, harmony.keyAcc, 'square', 0.04),
+      playMeasure(bassTokens, bass.bpm, bass.keyAcc, 'square', 0.08)
+    ]);
+  }
+  playbackState.isPlaying=false;
+}
+
+let playbackState = { isPlaying:false, isPaused:false, stopRequested:false, currentOscillators:[], resume:null };
+function stopPlayback(){ playbackState.stopRequested=true; playbackState.isPlaying=false; playbackState.isPaused=false; playbackState.currentOscillators.forEach(o=>{try{o.stop();}catch(e){}}); playbackState.currentOscillators=[]; }
+function pausePlayback(){ playbackState.isPaused=true; playbackState.isPlaying=false; playbackState.currentOscillators.forEach(o=>{try{o.stop();}catch(e){}}); playbackState.currentOscillators=[]; }
+function resumePlayback(){ if(playbackState.resume){ playbackState.isPaused=false; playbackState.isPlaying=true; playbackState.resume(); } }
+</script>
+</body>
+</html>
