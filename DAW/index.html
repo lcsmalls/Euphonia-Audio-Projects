@@ -230,7 +230,7 @@ function noteFreq(note, keyAcc, accState){
 }
 
 /* oscillator */
-function playOsc(freq, dur, waveType = 'triangle', gainOverride = null){
+function playOsc(freq, dur, waveType = 'sawtooth', gainOverride = null){
   return new Promise(resolve=>{
     if(playbackState.stopRequested || playbackState.isPaused) return resolve();
     const o = AudioCtx.createOscillator();
@@ -337,9 +337,9 @@ async function playNotation(){
     const bassTokens = bassMeasures[m]?bassMeasures[m].split(/\s+/).filter(Boolean):[];
     console.log('Playing measure',m+1,'of',maxMeasures);
     await Promise.all([
-      playMeasure(melodyTokens, melody.bpm, melody.keyAcc, 'triangle', 0.18),
-      playMeasure(harmonyTokens, harmony.bpm, harmony.keyAcc, 'square', 0.04),
-      playMeasure(bassTokens, bass.bpm, bass.keyAcc, 'square', 0.08)
+      playMeasure(melodyTokens, melody.bpm, melody.keyAcc, 'sawtooth', 0.18),
+      playMeasure(harmonyTokens, harmony.bpm, harmony.keyAcc, 'sawtooth', 0.04),
+      playMeasure(bassTokens, bass.bpm, bass.keyAcc, 'sawtooth', 0.08)
     ]);
   }
   playbackState.isPlaying=false;
